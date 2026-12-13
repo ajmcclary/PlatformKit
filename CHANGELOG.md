@@ -2,6 +2,13 @@
 
 All notable changes to PlatformKit are documented in this file.
 
+## [1.0.1] - 2026-12-12
+
+Documentation only.
+
+- The README's sheet example passes the dismissal behaviour to `standardSheetPresentation(_:escapeDismissal:)`
+  instead of chaining `escapeDismissable(_:)` after it, which installed a second Escape handler.
+
 ## [1.0.0] - 2026-12-12
 
 First release.

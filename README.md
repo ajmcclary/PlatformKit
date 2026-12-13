@@ -70,10 +70,19 @@ Sheets:
 ```swift
 .sheet(isPresented: $isEditing) {
     EditorView()
-        .standardSheetPresentation(.form)
-        .escapeDismissable(.conditional(canDismiss: { !isDirty }, onAttemptDismiss: { showAlert = true }))
+        .standardSheetPresentation(
+            .form,
+            escapeDismissal: .conditional(
+                canDismiss: { !isDirty },
+                onAttemptDismiss: { showAlert = true }
+            )
+        )
 }
 ```
+
+`standardSheetPresentation` installs the Escape handler itself, so pass the
+dismissal behaviour to it. Use `escapeDismissable(_:)` on its own only for a
+view that does not also use `standardSheetPresentation`.
 
 ## Testing
 

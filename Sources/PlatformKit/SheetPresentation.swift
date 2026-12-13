@@ -4,7 +4,11 @@
 // Usage:
 //   .standardSheetPresentation(.form)
 //   .standardSheetPresentation(.viewer)
-//   .escapeDismissable(.conditional(canDismiss: { !isDirty }, onAttemptDismiss: { showAlert = true }))
+//   .standardSheetPresentation(
+//       .form,
+//       escapeDismissal: .conditional(canDismiss: { !isDirty }, onAttemptDismiss: { showAlert = true })
+//   )
+//   .escapeDismissable(.disabled)   // only on a view that does not use standardSheetPresentation
 
 import SwiftUI
 
