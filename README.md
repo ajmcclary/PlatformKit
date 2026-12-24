@@ -53,17 +53,48 @@ struct ShareLink {
 }
 ```
 
-In a test, replace the client and record what was copied:
+The live client calls `ClipboardService.copy(_:)` on the main actor, which replaces the contents of the system
+pasteboard:
+
+| Platform | `clipboard.copy(_:)` |
+| --- | --- |
+| macOS | writes to `NSPasteboard.general` |
+| iOS, visionOS | writes to `UIPasteboard.general` |
+| tvOS | does nothing; there is no system pasteboard, so hide copy controls |
+
+No platform reports a failed copy. Previews discard the text. In a test, calling the client without an override is
+reported as a failure.
+
+In a test, replace the client and record what was copied. This never touches the real pasteboard:
 
 ```swift
-await withDependencies {
-    $0.clipboardClient = ClipboardClient { text in
-        await recorder.record(text)
+import Dependencies
+import PlatformKit
+import Testing
+
+actor CopyRecorder {
+    private(set) var values: [String] = []
+
+    func record(_ text: String) {
+        values.append(text)
     }
-} operation: {
-    await ShareLink().copy("https://example.com")
+}
+
+@Test func copiesLink() async {
+    let recorder = CopyRecorder()
+    await withDependencies {
+        $0.clipboardClient = ClipboardClient { text in
+            await recorder.record(text)
+        }
+    } operation: {
+        await ShareLink().copy("https://example.com/café/👩‍💻")
+    }
+    #expect(await recorder.values == ["https://example.com/café/👩‍💻"])
 }
 ```
+
+The override applies only inside `operation`, and only to code that uses the client. A direct call to
+`ClipboardService.copy(_:)` still writes to the real pasteboard.
 
 Sheets:
 
