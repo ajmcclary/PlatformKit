@@ -1,5 +1,6 @@
 import Dependencies
 import Foundation
+import IssueReporting
 
 // MARK: - ClipboardClient
 
